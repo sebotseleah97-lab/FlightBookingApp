@@ -1,0 +1,14 @@
+﻿@page
+@model BookFlightModel
+
+<h2>Book Flight: @Model.Flight.Airline</h2>
+
+<p>From: @Model.Flight.From | To: @Model.Flight.To | Date: @Model.Flight.Date.ToShortDateString()</p>
+
+<form method="post">
+    <input type="hidden" asp-for="Flight.Id" />
+    <input asp-for="PassengerName" placeholder="Passenger Name" required /><br /><br />
+    <button type="submit">Confirm Booking</button>
+</form>
+
+<a href="/">⬅ Back</a>

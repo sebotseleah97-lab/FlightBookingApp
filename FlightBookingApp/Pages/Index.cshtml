@@ -1,0 +1,24 @@
+﻿@page
+@model IndexModel
+
+<h1>✈️ Flight Booking</h1>
+
+<a href="/MyBookings">🧳 My Bookings</a>
+
+<hr />
+
+@if (Model.Flights.Count == 0)
+{
+    <p>No flights available.</p>
+}
+else
+{
+    foreach (var flight in Model.Flights)
+    {
+        <div class="card">
+            <strong>@flight.Airline</strong><br />
+            From: @flight.From | To: @flight.To | Date: @flight.Date.ToShortDateString() <br />
+            <a href="/BookFlight?id=@flight.Id">Book Now</a>
+        </div>
+    }
+}

@@ -1,0 +1,27 @@
+﻿@page
+@model MyBookingsModel
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h2>🧳 My Bookings</h2>
+
+@if (Model.Bookings == null || Model.Bookings.Count == 0)
+{
+    <p>No bookings yet.</p>
+}
+else
+{
+    <div class="bookings-list">
+        @foreach (var booking in Model.Bookings)
+        {
+            <div class="card">
+                <p>
+                    <strong>@booking.PassengerName</strong> booked
+                    <strong>@booking.Flight.Airline</strong><br />
+                    From: @booking.Flight.From | To: @booking.Flight.To | Date: @booking.Flight.Date.ToShortDateString()
+                </p>
+            </div>
+        }
+    </div>
+}
